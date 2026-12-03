@@ -24,8 +24,6 @@ const E2E_PACKAGE_PATHS = [path.resolve(ROOT_PATH, 'e2e', 'playwright-theia'), p
 
 // Dependencies whose current resolution breaks older Theia versions. Each entry is pinned via a pnpm
 // override when downgrading to a Theia version older than `minTheiaVersion`.
-// Dependencies whose current resolution breaks older Theia versions. Each entry is pinned via a pnpm
-// override when downgrading to a Theia version older than `minTheiaVersion`.
 //
 // Empty since the minimum supported Theia version was raised to 1.75: the previous entries
 // (`@vscode/ripgrep` for < 1.71, `webpack` for < 1.74) can no longer be reached.
@@ -72,7 +70,11 @@ function updateTheiaDependencyVersion(appPath: string, version: string, electron
 
 function updateCompatOverrides(version: string): void {
     const minVersion = version === 'latest' ? undefined : (semver.minVersion(version) ?? undefined);
-    const applicable = minVersion === undefined ? [] : COMPAT_OVERRIDES.filter(o => semver.lt(minVersion, o.minTheiaVersion));
+    const applicable = [
+        // Otherwise the re-resolve keeps the browser app's stale optional @theia/electron peer and bundles two @theia/core copies.
+        { name: '@theia/electron', version },
+        ...(minVersion === undefined ? [] : COMPAT_OVERRIDES.filter(o => semver.lt(minVersion, o.minTheiaVersion)))
+    ];
 
     let content = fs.readFileSync(WORKSPACE_YAML_PATH, 'utf8');
     // Strip any previously injected block (with its indentation) first, so the operation is idempotent.
