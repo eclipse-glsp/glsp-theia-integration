@@ -47,11 +47,11 @@
     "watch": "tsc -w"
   },
   "dependencies": {
-    "@eclipse-glsp/client": "2.9.0-next.21",
-    "@eclipse-glsp/protocol": "2.9.0-next.21",
+    "@eclipse-glsp/client": "2.9.0-next.25",
+    "@eclipse-glsp/protocol": "2.9.0-next.25",
     "semver": "^7.8.4",
     "vscode-jsonrpc": "8.2.0",
-    "ws": "^8.17.1"
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@types/ws": "^8.5.4"

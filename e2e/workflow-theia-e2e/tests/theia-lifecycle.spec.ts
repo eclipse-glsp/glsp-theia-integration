@@ -17,15 +17,17 @@ import { expect, test } from '@eclipse-glsp/playwright';
 import { TheiaIntegration, TheiaIntegrationOptions } from '@eclipse-glsp/playwright-theia';
 
 test.describe('The Theia integration lifecycle', () => {
-    test('closes the loader page and context without closing the fixture page', async ({ integration, page, browser }) => {
+    test('closes a loader-created page and context without closing the fixture page', async ({ integration, page, browser }) => {
         const appPage = integration.page;
-        const appContext = appPage.context();
-        expect(appPage).not.toBe(page);
-        expect(browser.contexts()).toContain(appContext);
+        // @theia/playwright >=1.77 runs the application on the fixture page instead of creating its own
+        const loaderCreatedPage = appPage !== page;
+        if (loaderCreatedPage) {
+            expect(browser.contexts()).toContain(appPage.context());
+        }
 
         await integration.close();
 
-        expect(appPage.isClosed()).toBe(true);
+        expect(appPage.isClosed()).toBe(loaderCreatedPage);
         expect(browser.contexts()).toEqual([page.context()]);
         expect(page.isClosed()).toBe(false);
         // The fixture also calls close during teardown.

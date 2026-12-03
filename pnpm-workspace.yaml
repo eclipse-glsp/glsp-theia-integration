@@ -16,13 +16,16 @@ shamefullyHoist: true
 # patch and mixes @theia versions. Resolve peers from the app-pinned version instead.
 autoInstallPeers: false
 
-# Security overrides: force patched versions of transitive (dev-only) dependencies that upstream
-# tooling (mocha, nyc, sinon) still pins to ranges flagged by `pnpm audit`. These do not originate
-# from the @theia/* dependency graph, so bumping them is safe and not Theia's responsibility.
+# Security overrides: minimum floors for transitive dependencies that upstream still pins to
+# ranges flagged by `pnpm audit`. Only same-major floors, so they never force an API break.
 overrides:
     serialize-javascript: '>=7.0.5'
     diff: '>=8.0.3'
     js-yaml: '>=4.1.2'
+    # engine.io-client (Theia frontend/backend) pins ws ~8.21.0 (GHSA-37g9-w4hg-h9qr)
+    ws: '>=8.23.0 <9'
+    # @theia/monaco-editor-core pins dompurify 3.2.7 (fixed in Theia 1.78)
+    dompurify: '>=3.4.17 <4'
 
 # Deps allowed to run install/build scripts
 # Theia has many native/postinstall deps (electron, keytar, etc.).
