@@ -19,6 +19,8 @@ import * as semver from 'semver';
 const ROOT_PATH = path.resolve(import.meta.dirname, '..');
 const BROWSER_APP_PATH = path.resolve(ROOT_PATH, 'examples', 'browser-app');
 const ELECTRON_APP_PATH = path.resolve(ROOT_PATH, 'examples', 'electron-app');
+// The e2e packages build on @theia/playwright, so they have to follow the tested Theia version as well.
+const E2E_PACKAGE_PATHS = [path.resolve(ROOT_PATH, 'e2e', 'playwright-theia'), path.resolve(ROOT_PATH, 'e2e', 'workflow-theia-e2e')];
 
 // Dependencies whose current resolution breaks older Theia versions. Each entry is pinned via a pnpm
 // override when downgrading to a Theia version older than `minTheiaVersion`.
@@ -37,13 +39,13 @@ const COMPAT_BLOCK_END = '# END compat overrides';
 
 function updateTheiaDependencyVersion(appPath: string, version: string, electronVersion?: string, reactVersion?: string): void {
     const pkgJson = path.join(appPath, 'package.json');
-    const pkg: { dependencies: Record<string, string>; devDependencies: Record<string, string> } = JSON.parse(
+    const pkg: { dependencies?: Record<string, string>; devDependencies: Record<string, string> } = JSON.parse(
         fs.readFileSync(pkgJson, 'utf8')
     );
 
-    Object.keys(pkg.dependencies).forEach(name => {
+    Object.keys(pkg.dependencies ?? {}).forEach(name => {
         if (name.startsWith('@theia/')) {
-            pkg.dependencies[name] = version;
+            pkg.dependencies![name] = version;
         }
     });
 
@@ -58,8 +60,8 @@ function updateTheiaDependencyVersion(appPath: string, version: string, electron
     }
 
     if (reactVersion) {
-        pkg.dependencies['react'] = reactVersion;
-        pkg.dependencies['react-dom'] = reactVersion;
+        pkg.dependencies!['react'] = reactVersion;
+        pkg.dependencies!['react-dom'] = reactVersion;
         pkg.devDependencies['@types/react'] = reactVersion;
         pkg.devDependencies['@types/react-dom'] = reactVersion;
     }
@@ -102,7 +104,7 @@ if (!version) {
 }
 
 if (version !== 'latest' && !semver.validRange(version)) {
-    console.error('Invalid version number/range: ${version}');
+    console.error(`Invalid version number/range: ${version}`);
     process.exit(1);
 }
 
@@ -127,3 +129,5 @@ if (fs.existsSync(BROWSER_APP_PATH)) {
 if (fs.existsSync(ELECTRON_APP_PATH)) {
     updateTheiaDependencyVersion(ELECTRON_APP_PATH, version, electronVersion, reactVersion);
 }
+
+E2E_PACKAGE_PATHS.filter(e2ePath => fs.existsSync(e2ePath)).forEach(e2ePath => updateTheiaDependencyVersion(e2ePath, version));

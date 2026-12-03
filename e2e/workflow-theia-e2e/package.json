@@ -37,13 +37,13 @@
     "watch": "tsc -w"
   },
   "devDependencies": {
-    "@eclipse-glsp-examples/workflow-e2e": "2.9.0-next.21",
-    "@eclipse-glsp-examples/workflow-server-bundled": "2.9.0-next.21",
-    "@eclipse-glsp/playwright": "2.9.0-next.20",
+    "@eclipse-glsp-examples/workflow-e2e": "2.9.0-next.25",
+    "@eclipse-glsp-examples/workflow-server-bundled": "2.9.0-next.25",
+    "@eclipse-glsp/playwright": "2.9.0-next.25",
     "@eclipse-glsp/playwright-theia": "workspace:*",
     "@estruyf/github-actions-reporter": "^1.7.0",
     "@playwright/test": "^1.59.1",
-    "@theia/playwright": "~1.75.0",
+    "@theia/playwright": "~1.77.1",
     "dotenv": "^16.0.3"
   }
 }

@@ -65,11 +65,14 @@ export class TheiaIntegration
     }
 
     /**
-     * Closes the page allocated by {@link TheiaAppLoader}, which is not managed by Playwright's
-     * test fixtures. For browser applications, closing this page also disposes of its context.
+     * Closes the page {@link TheiaAppLoader} created outside Playwright's test fixtures, which also
+     * disposes of its browser context. Only needed before `@theia/playwright` 1.77: since then the
+     * loader runs the application on the passed fixture page, which the fixture owns and closes itself.
      */
     override async close(): Promise<void> {
-        await this.theiaApp?.page.close();
+        if (this.theiaApp && this.theiaApp.page !== this.args.page) {
+            await this.theiaApp.page.close();
+        }
     }
 
     protected override async launch(): Promise<void> {
