@@ -224,8 +224,8 @@ export abstract class GLSPSocketServerContribution extends BaseGLSPServerContrib
         if (clientChannel instanceof ForwardingChannel) {
             socket.on('error', error => clientChannel.onErrorEmitter.fire(error));
         }
+        // The forwarder destroys the socket once the writes queued before the channel closed are out
         socket.connect(this.options.socketConnectionOptions);
-        clientDisposable.push(Disposable.create(() => socket.destroy()));
         return clientDisposable;
     }
 
