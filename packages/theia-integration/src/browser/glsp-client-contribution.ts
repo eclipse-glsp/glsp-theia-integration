@@ -217,9 +217,8 @@ export abstract class BaseGLSPClientContribution implements GLSPClientContributi
             // ignore — server may already be unreachable
         } finally {
             connection.dispose();
-            if (Disposable.is(channel)) {
-                channel.dispose();
-            }
+            // The multiplexer's channels only have `close()`, which also closes the backend side
+            channel.close();
         }
     }
 
