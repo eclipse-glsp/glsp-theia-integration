@@ -441,7 +441,8 @@ export class GLSPDiagramWidget extends BaseWidget implements SaveableSource, Sta
 
     protected async setViewportData(viewportData: ViewportDataContainer): Promise<void> {
         if (this.actionDispatcher instanceof GLSPActionDispatcher) {
-            const restoreViewportAction = SetViewportAction.create(viewportData.elementId, viewportData.viewportData, { animate: true });
+            // No animation: the command stack would hold back every command queued while it runs
+            const restoreViewportAction = SetViewportAction.create(viewportData.elementId, viewportData.viewportData, { animate: false });
             return this.actionDispatcher.dispatchOnceModelInitialized(restoreViewportAction);
         }
     }
