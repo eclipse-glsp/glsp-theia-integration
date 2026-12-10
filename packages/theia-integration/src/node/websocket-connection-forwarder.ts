@@ -15,7 +15,6 @@
  ********************************************************************************/
 import { WebSocketWrapper, createWebSocketConnection } from '@eclipse-glsp/protocol';
 import { Channel, Disposable, DisposableCollection } from '@theia/core';
-import { MessageConnection } from '@theia/core/shared/vscode-languageserver-protocol';
 import { WebSocket } from 'ws';
 
 /**
@@ -50,7 +49,7 @@ export class WebSocketConnectionForwarder implements Disposable {
 
     protected initialize(webSocket: WebSocket): void {
         const wrappedWebSocket = wrapWebSocket(webSocket);
-        const connection: MessageConnection = createWebSocketConnection(wrappedWebSocket);
+        const connection = createWebSocketConnection(wrappedWebSocket);
         connection.listen();
 
         this.toDispose.pushAll([

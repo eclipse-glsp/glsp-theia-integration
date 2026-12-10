@@ -390,7 +390,7 @@ importers:
         specifier: ^7.8.4
         version: 7.8.6
       vscode-jsonrpc:
-        specifier: 8.2.0
+        specifier: '>=8.2.0 <11.0.0'
         version: 8.2.0
       ws:
         specifier: '>=8.23.0 <9'
