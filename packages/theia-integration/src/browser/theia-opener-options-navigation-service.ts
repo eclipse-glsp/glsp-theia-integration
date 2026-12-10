@@ -1,5 +1,5 @@
 /********************************************************************************
- * Copyright (c) 2020-2023 EclipseSource and others.
+ * Copyright (c) 2020-2026 EclipseSource and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0 which is available at
@@ -66,8 +66,15 @@ export interface OptionsWithSelection {
 }
 
 export namespace OptionsWithSelection {
+    /**
+     * Checks the value, not only the key: Theia's quick file open passes `{ selection: undefined }`
+     * when the query has no `:line` suffix.
+     */
     export function is(options: OpenerOptions | undefined): options is OptionsWithSelection {
-        return options !== undefined && 'selection' in options;
+        if (options === undefined || !('selection' in options)) {
+            return false;
+        }
+        return options.selection !== undefined && options.selection !== null;
     }
     export function elementId(options: OpenerOptions | undefined): string[] | undefined {
         if (!OptionsWithSelection.is(options)) {
