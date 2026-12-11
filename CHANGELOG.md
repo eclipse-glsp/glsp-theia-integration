@@ -1,10 +1,25 @@
 # Eclipse GLSP Theia Integration Changelog
 
+<!-- changelog-generated-up-to: ec97146e2fbc562812cdf76926d5c64a49af84f1 -->
+
 ## v2.9.0 - active
 
 ### Changes
 
+- [theia] Update the example applications to Theia 1.77.1 and Electron 45.4.1 [#353](https://github.com/eclipse-glsp/glsp-theia-integration/pull/353) [#357](https://github.com/eclipse-glsp/glsp-theia-integration/pull/357)
+- [deps] Raise `ws` to ^8.23.1 in `@eclipse-glsp/theia-integration` to clear audit advisories [#357](https://github.com/eclipse-glsp/glsp-theia-integration/pull/357)
+- [diagram] Restore the viewport of a reopened diagram without animation, so commands right after opening no longer wait for it [#360](https://github.com/eclipse-glsp/glsp-theia-integration/pull/360)
+- [navigation] Fix opening a diagram via quick file open failing without a `:line` suffix [#359](https://github.com/eclipse-glsp/glsp-theia-integration/pull/359)
+- [rpc] Fix `GLSPClientContribution` not closing its channel when disposed, so reopening it failed [#361](https://github.com/eclipse-glsp/glsp-theia-integration/pull/361)
+- [backend] Fix the backend dropping the messages a client sends right before closing its channel [#362](https://github.com/eclipse-glsp/glsp-theia-integration/pull/362)
+- [playwright] Add `@eclipse-glsp/playwright-theia`, the Theia integration of the GLSP Playwright framework, and move the Theia e2e tests into this repository [#347](https://github.com/eclipse-glsp/glsp-theia-integration/pull/347)
+- [playwright] Close the page created by `TheiaAppLoader` on teardown of `TheiaIntegration` (Theia < 1.77), so pages no longer leak between tests [#352](https://github.com/eclipse-glsp/glsp-theia-integration/pull/352) [#357](https://github.com/eclipse-glsp/glsp-theia-integration/pull/357)
+
 ### Potentially Breaking Changes
+
+- [theia] Raise the minimum supported Theia version to 1.75 and the minimum Node version to 24 [#347](https://github.com/eclipse-glsp/glsp-theia-integration/pull/347)
+    - Move to Node.js 24 and Theia 1.75, and provide React 19: Theia 1.75 made `react` and `react-dom` peer dependencies with a ^19.0.0 range
+    - The `@theia/*` peer ranges of `@eclipse-glsp/theia-integration` and `@eclipse-glsp/theia-mcp-integration` move from ^1.66.0 to ^1.75.0
 
 ## [v2.8.0 - 28/08/2026](https://github.com/eclipse-glsp/glsp-theia-integration/releases/tag/v2.8.0)
 
