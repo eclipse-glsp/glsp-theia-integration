@@ -225,10 +225,10 @@ export abstract class GLSPSocketServerContribution extends BaseGLSPServerContrib
             socket.on('error', error => clientChannel.onErrorEmitter.fire(error));
         }
         socket.connect(this.options.socketConnectionOptions);
-        clientDisposable.push(Disposable.create(() => socket.destroy()));
         return clientDisposable;
     }
 
+    /** The returned disposable owns the socket: disposing it destroys the socket once the queued writes are out. */
     protected forwardToSocketConnection(clientChannel: Channel, socket: net.Socket): Disposable {
         return new SocketConnectionForwarder(clientChannel, socket);
     }
