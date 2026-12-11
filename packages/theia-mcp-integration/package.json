@@ -1,6 +1,6 @@
 {
   "name": "@eclipse-glsp/theia-mcp-integration",
-  "version": "2.9.0-next",
+  "version": "2.9.0",
   "description": "Glue code to integrate GLSP MCP servers into Eclipse Theia",
   "keywords": [
     "diagram",
@@ -47,8 +47,8 @@
     "watch": "tsc -w"
   },
   "dependencies": {
-    "@eclipse-glsp/client": "2.9.0-next.25",
-    "@eclipse-glsp/protocol": "2.9.0-next.25",
+    "@eclipse-glsp/client": "2.9.0",
+    "@eclipse-glsp/protocol": "2.9.0",
     "@eclipse-glsp/theia-integration": "workspace:*"
   },
   "peerDependencies": {
