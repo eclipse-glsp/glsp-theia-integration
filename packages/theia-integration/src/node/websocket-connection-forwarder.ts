@@ -1,5 +1,5 @@
 /********************************************************************************
- * Copyright (c) 2023-2024 EclipseSource and others.
+ * Copyright (c) 2023-2026 EclipseSource and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0 which is available at
@@ -18,7 +18,7 @@ import { Channel, Disposable, DisposableCollection } from '@theia/core';
 import { WebSocket } from 'ws';
 
 /**
- * Creates a new vscode-jsonrpc {@link MessageConnection} on top of a given WebSocket.
+ * Creates a new vscode-jsonrpc `MessageConnection` on top of a given WebSocket.
  * It handles messages between then service client channel and the given WebSocket.
  */
 export class WebSocketConnectionForwarder implements Disposable {
