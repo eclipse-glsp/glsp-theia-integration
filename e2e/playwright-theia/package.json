@@ -1,6 +1,6 @@
 {
   "name": "@eclipse-glsp/playwright-theia",
-  "version": "2.9.0-next",
+  "version": "2.9.0",
   "description": "Theia integration for the GLSP Playwright testing framework",
   "keywords": [
     "diagram",
@@ -58,7 +58,7 @@
     "watch": "tsc -w"
   },
   "dependencies": {
-    "@eclipse-glsp/playwright": "2.9.0-next.25"
+    "@eclipse-glsp/playwright": "2.9.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.59.1",

@@ -2,7 +2,7 @@
 
 <!-- changelog-generated-up-to: ec97146e2fbc562812cdf76926d5c64a49af84f1 -->
 
-## v2.9.0 - active
+## [v2.9.0 - 11/12/2026](https://github.com/eclipse-glsp/glsp-theia-integration/releases/tag/v2.9.0)
 
 ### Changes
 
