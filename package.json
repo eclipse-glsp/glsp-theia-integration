@@ -1,6 +1,6 @@
 {
   "name": "parent",
-  "version": "2.9.0",
+  "version": "2.10.0-next",
   "private": true,
   "scripts": {
     "browser": "pnpm -C examples/browser-app",
@@ -30,7 +30,7 @@
     "watch:electron": "concurrently --kill-others -n tsc,browser -c red,yellow \"tsc -b -w --preserveWatchOutput\" \"pnpm electron watch\""
   },
   "devDependencies": {
-    "@eclipse-glsp/dev": "2.9.0",
+    "@eclipse-glsp/dev": "next",
     "@types/node": "24.x",
     "concurrently": "^9.2.5",
     "eslint": "^10.10.0",
