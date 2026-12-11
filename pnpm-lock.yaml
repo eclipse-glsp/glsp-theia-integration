@@ -196,7 +196,7 @@ importers:
     dependencies:
       '@eclipse-glsp/playwright':
         specifier: 2.9.0
-        version: 2.9.0-next.25(@playwright/test@1.65.1)(playwright-core@1.65.1)
+        version: 2.9.0(@playwright/test@1.65.1)(playwright-core@1.65.1)
     devDependencies:
       '@playwright/test':
         specifier: ^1.59.1
@@ -215,10 +215,10 @@ importers:
         version: 2.9.0(@playwright/test@1.65.1)(playwright-core@1.65.1)
       '@eclipse-glsp-examples/workflow-server-bundled':
         specifier: 2.9.0
-        version: 2.9.0-next.25
+        version: 2.9.0
       '@eclipse-glsp/playwright':
         specifier: 2.9.0
-        version: 2.9.0-next.25(@playwright/test@1.65.1)(playwright-core@1.65.1)
+        version: 2.9.0(@playwright/test@1.65.1)(playwright-core@1.65.1)
       '@eclipse-glsp/playwright-theia':
         specifier: workspace:*
         version: link:../playwright-theia
@@ -358,7 +358,7 @@ importers:
         version: 2.9.0(hono@4.13.23)(supports-color@8.1.1)
       '@eclipse-glsp-examples/workflow-server-bundled':
         specifier: 2.9.0
-        version: 2.9.0-next.25
+        version: 2.9.0
       '@eclipse-glsp/client':
         specifier: 2.9.0
         version: 2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
@@ -367,7 +367,7 @@ importers:
         version: 2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
       '@eclipse-glsp/protocol':
         specifier: 2.9.0
-        version: 2.9.0-next.25(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        version: 2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
       '@eclipse-glsp/server':
         specifier: 2.9.0
         version: 2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
@@ -385,7 +385,7 @@ importers:
         version: 2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
       '@eclipse-glsp/protocol':
         specifier: 2.9.0
-        version: 2.9.0-next.25(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        version: 2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
       semver:
         specifier: ^7.8.4
         version: 7.8.6
@@ -407,7 +407,7 @@ importers:
         version: 2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
       '@eclipse-glsp/protocol':
         specifier: 2.9.0
-        version: 2.9.0-next.25(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
+        version: 2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)
       '@eclipse-glsp/theia-integration':
         specifier: workspace:*
         version: link:../theia-integration
@@ -497,8 +497,8 @@ packages:
       inversify: ^6.1.3
       reflect-metadata: ^0.2.2
 
-  '@eclipse-glsp-examples/workflow-server-bundled@2.9.0-next.25':
-    resolution: {integrity: sha512-KnkaitH0BJW39Z+DLPRhvBwpp8wJS7nJKHgybsRfh/BH/AGxMOGODpZ2b1i/IZizYAU4Lpitjcjb990xyRHzKA==}
+  '@eclipse-glsp-examples/workflow-server-bundled@2.9.0':
+    resolution: {integrity: sha512-PEJnvXiXlAvfIeWcGsC0wVralJJMt4jbz3b6nrw2h+K+VizgPgsHWkSLrHF6NafD9YjsI2+qgBatLcVPox6gaA==}
 
   '@eclipse-glsp-examples/workflow-server@2.9.0':
     resolution: {integrity: sha512-AU6lo+Tt4HpHCuuTwLRChGUV0OrF6jFnal6CwbGqlqhETVCg6HohxunGw9GMDoe/aJp+njl8bc5HdvWMuagPlQ==}
@@ -549,25 +549,8 @@ packages:
       '@playwright/test': ^1.47.0
       playwright-core: ^1.47.0
 
-  '@eclipse-glsp/playwright@2.9.0-next.25':
-    resolution: {integrity: sha512-knIYVDqnHYSCURea9D/hyy7j9LKlAmKi+vfoZo41dFo9kBlM9Fw00DPIDvJsxHBRusXk/UybankG17mZolfYVg==}
-    peerDependencies:
-      '@playwright/test': ^1.47.0
-      playwright-core: ^1.47.0
-
   '@eclipse-glsp/protocol@2.9.0':
     resolution: {integrity: sha512-uFTKLcGS0xu+P1k/yi/BSKFGWOLjKD9D1OPz3WyuOtZgScFcWHhlDHXE3z2U/YzVzydn1z3macWYTxtOteS/Pw==}
-    peerDependencies:
-      inversify: ^6.1.3
-      reflect-metadata: ^0.2.2
-    peerDependenciesMeta:
-      inversify:
-        optional: true
-      reflect-metadata:
-        optional: true
-
-  '@eclipse-glsp/protocol@2.9.0-next.25':
-    resolution: {integrity: sha512-WzvgiWdhKDtqH2CkO9/DI4uzCVXR3CZBs8w8kgKZAE4YE3BUGPQ6MLTGDhp46E+OE9+Uu7pWW3o46m9TKw2DnA==}
     peerDependencies:
       inversify: ^6.1.3
       reflect-metadata: ^0.2.2
@@ -6187,7 +6170,7 @@ snapshots:
       reflect-metadata: 0.2.2
       snabbdom: 3.5.1
 
-  '@eclipse-glsp-examples/workflow-server-bundled@2.9.0-next.25': {}
+  '@eclipse-glsp-examples/workflow-server-bundled@2.9.0': {}
 
   '@eclipse-glsp-examples/workflow-server@2.9.0(hono@4.13.23)(supports-color@8.1.1)':
     dependencies:
@@ -6332,23 +6315,7 @@ snapshots:
       reflect-metadata: 0.2.2
       ts-dedent: 2.3.0
 
-  '@eclipse-glsp/playwright@2.9.0-next.25(@playwright/test@1.65.1)(playwright-core@1.65.1)':
-    dependencies:
-      '@playwright/test': 1.65.1
-      playwright-core: 1.65.1
-      reflect-metadata: 0.2.2
-      ts-dedent: 2.3.0
-
   '@eclipse-glsp/protocol@2.9.0(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)':
-    dependencies:
-      sprotty-protocol: 1.4.0
-      uuid: 14.0.3
-      vscode-jsonrpc: 8.2.0
-    optionalDependencies:
-      inversify: 6.2.2(reflect-metadata@0.2.2)
-      reflect-metadata: 0.2.2
-
-  '@eclipse-glsp/protocol@2.9.0-next.25(inversify@6.2.2(reflect-metadata@0.2.2))(reflect-metadata@0.2.2)':
     dependencies:
       sprotty-protocol: 1.4.0
       uuid: 14.0.3
