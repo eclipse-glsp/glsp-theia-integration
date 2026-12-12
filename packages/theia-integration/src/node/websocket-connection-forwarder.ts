@@ -1,5 +1,5 @@
 /********************************************************************************
- * Copyright (c) 2023-2024 EclipseSource and others.
+ * Copyright (c) 2023-2026 EclipseSource and others.
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0 which is available at
@@ -15,11 +15,10 @@
  ********************************************************************************/
 import { WebSocketWrapper, createWebSocketConnection } from '@eclipse-glsp/protocol';
 import { Channel, Disposable, DisposableCollection } from '@theia/core';
-import { MessageConnection } from '@theia/core/shared/vscode-languageserver-protocol';
 import { WebSocket } from 'ws';
 
 /**
- * Creates a new vscode-jsonrpc {@link MessageConnection} on top of a given WebSocket.
+ * Creates a new vscode-jsonrpc `MessageConnection` on top of a given WebSocket.
  * It handles messages between then service client channel and the given WebSocket.
  */
 export class WebSocketConnectionForwarder implements Disposable {
@@ -50,7 +49,7 @@ export class WebSocketConnectionForwarder implements Disposable {
 
     protected initialize(webSocket: WebSocket): void {
         const wrappedWebSocket = wrapWebSocket(webSocket);
-        const connection: MessageConnection = createWebSocketConnection(wrappedWebSocket);
+        const connection = createWebSocketConnection(wrappedWebSocket);
         connection.listen();
 
         this.toDispose.pushAll([
